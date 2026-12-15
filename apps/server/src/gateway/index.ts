@@ -135,12 +135,12 @@ async function callGroq(req: GatewayRequest): Promise<GatewayResponse> {
     body: JSON.stringify({
       model: req.modelConfig.model,
       max_tokens: req.modelConfig.maxTokens,
+      ...(req.modelConfig.model.startsWith('openai/gpt-oss') && { reasoning_effort: 'low' }),
       messages: [
         { role: 'system', content: req.systemPrompt },
         { role: 'user', content: req.userPrompt },
-      ],
-    }),
-  });
+  ],
+}),
 
   if (!res.ok) {
     const err = await res.text();
@@ -414,7 +414,7 @@ export async function gatewayCall(
   } catch (primaryErr) {
     console.warn(`[gateway] Primary provider ${primary.provider}/${primary.model} failed:`, primaryErr);
     const shouldFallback = primaryErr instanceof GatewayHttpError
-      && (primaryErr.status === 429 || primaryErr.status >= 500);
+      && (primaryErr.status === 429 || primaryErr.status === 413 || primaryErr.status >= 500);
     if (!shouldFallback) throw primaryErr;
     try {
       return await callProvider({ systemPrompt, userPrompt, modelConfig: fallback });
