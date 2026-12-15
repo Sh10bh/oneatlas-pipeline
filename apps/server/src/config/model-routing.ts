@@ -33,23 +33,23 @@ export interface RoutingConfig {
 
 export const ROUTING_CONFIG: RoutingConfig = {
   intentExtraction: {
-    primary: { provider: 'groq', model: 'llama-3.3-70b-versatile', maxTokens: 1000 },
+    primary: { provider: 'groq', model: 'openai/gpt-oss-120b', maxTokens: 2000 },
     fallback: { provider: 'openrouter', model: 'meta-llama/llama-3.3-70b-instruct', maxTokens: 1000 },
     policy: { maxEstimatedCostUsd: 0.01, maxLatencyMs: 6000 },
   },
   schemaGeneration: {
     // Groq primary (working in your account); OpenAI/OpenRouter only if Groq rate-limits
-    primary: { provider: 'groq', model: 'llama-3.3-70b-versatile', maxTokens: 4000 },
+    primary: { provider: 'groq', model: 'openai/gpt-oss-120b', maxTokens: 4000 },
     fallback: { provider: 'openrouter', model: 'meta-llama/llama-3.3-70b-instruct', maxTokens: 4000 },
     policy: { maxEstimatedCostUsd: 0.15, maxLatencyMs: 16000 },
   },
   appspecGeneration: {
-    primary: { provider: 'groq', model: 'llama-3.3-70b-versatile', maxTokens: 6000 },
+    primary: { provider: 'groq', model: 'openai/gpt-oss-120b', maxTokens: 6000 },
     fallback: { provider: 'openrouter', model: 'meta-llama/llama-3.3-70b-instruct', maxTokens: 6000 },
     policy: { maxEstimatedCostUsd: 0.20, maxLatencyMs: 22000 },
   },
   repair: {
-    primary: { provider: 'groq', model: 'llama-3.3-70b-versatile', maxTokens: 2000 },
+    primary: { provider: 'groq', model: 'openai/gpt-oss-120b', maxTokens: 3000 },
     fallback: { provider: 'openrouter', model: 'meta-llama/llama-3.3-70b-instruct', maxTokens: 2000 },
   },
 };
@@ -66,6 +66,7 @@ export const COST_TABLE: Record<string, { input: number; output: number }> = {
   'mistral/mistral-large-latest':           { input: 4.00,  output: 12.00 },
   'mistral/mistral-7b':                     { input: 0.25,  output: 0.25  },
   'google/gemini-1.5-flash':               { input: 0.075, output: 0.30  },
+  'groq/openai/gpt-oss-120b':               { input: 0.15, output: 0.60 },
   'google/gemini-1.5-pro':                 { input: 3.50,  output: 10.50 },
   'openrouter/meta-llama/llama-3.3-70b-instruct': { input: 0.10, output: 0.10 },
 };
